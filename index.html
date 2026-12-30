@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroGuard | EEG Alert Triage Demonstrator</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--navy:#142a45;--slate:#527088;--ink:#14283a;--blue:#147a96;--pale:#e6f5f6;--line:#dce5ee;--bg:#f2f6fb;--red:#bd283a;--yellow:#895a09;--green:#24775d}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}header{padding:24px 32px;background:linear-gradient(115deg,#142a45,#17536a);color:white}header .sub{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#9cdae1;font-weight:700}h1{font-size:clamp(24px,4vw,36px);margin:8px 0 6px;line-height:1.12}header p{max-width:800px;font-size:15px;margin:0;color:#d7e9f2}.warning{background:#fffae5;color:#64410b;border:1px solid #f0d89b;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;line-height:1.45}main{max-width:1280px;padding:22px 24px 40px;margin:auto}.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;margin-top:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 14px #274a7010;padding:20px}.card h2{font-size:16px;margin:0 0 13px}.small{font-size:12px;color:var(--slate)}.samples{display:grid;grid-template-columns:1fr;gap:7px;margin:14px 0}.sample{background:#fff;border:1px solid var(--line);text-align:left;padding:10px 12px;border-radius:9px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}.sample:hover{background:#f4f9fb}.sample[aria-pressed=true]{background:#e7f5f7;border-color:#147a96;font-weight:700}.tiny{font-size:10px;background:#eaf0f5;padding:3px 6px;border-radius:5px;color:#466178}.controls input{accent-color:#147a96;width:100%}.btn{border:0;background:#137a96;color:white;font:700 15px inherit;padding:13px 16px;border-radius:10px;cursor:pointer;display:block;width:100%;margin-top:15px}.btn:hover{background:#106980}.btn.secondary{background:#edf3f6;color:#1d5267;font-size:13px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:50px;font-size:11px;font-weight:800;letter-spacing:.03em}.status{padding:18px;border-radius:12px;border:1px solid #a4cfbf;background:#eef8f4;color:#225d48;display:flex;gap:14px;align-items:flex-start}.status.red{color:#8e1e30;background:#fff1f1;border-color:#f0b0b7}.status.yellow{color:#7c5415;background:#fff8e3;border-color:#f3d598}.status strong{font-size:21px;line-height:1.1;display:block;margin:0 0 5px}.dot{width:15px;height:15px;border-radius:50%;background:#278462;flex:0 0 auto;margin-top:5px}.red .dot{background:#d43a49}.yellow .dot{background:#e3a119}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid var(--line);background:#f8fafc;padding:12px;border-radius:10px}.metric strong{display:block;font-size:18px;margin-top:6px;overflow-wrap:anywhere}.metric .small{font-size:11px}.resultgr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;margin-top:18px}.chart{border:1px solid #284863;border-radius:10px;overflow:hidden;background:#102b43}.chart svg{width:100%;display:block;height:auto}.chartlabel{padding:8px 10px;font-size:11px;color:#b1ccd9}.spectro{margin-top:12px}.spectro svg{width:100%;height:auto;display:block}.probs{display:grid;gap:10px}.probrow{display:grid;grid-template-columns:70px 1fr 38px;align-items:center;gap:8px;font-size:12px}.probbar{height:9px;background:#edf2f6;border-radius:20px;overflow:hidden}.probbar div{height:100%;background:#147a96;border-radius:20px}.probrow.top{font-weight:bold}.probrow.top .probbar div{background:#215473}.desc{font-size:13px;line-height:1.55;white-space:normal}.report{background:#f1f7fa;padding:13px;border-left:3px solid #16849a;border-radius:8px;margin:15px 0 0}.report h3{font-size:12px;margin:0 0 8px;color:#186075;text-transform:uppercase;letter-spacing:.05em}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}.step{border-radius:9px;background:#eaf3f8;padding:9px;text-align:center;color:#245b71;font-size:11px;font-weight:700}.history{margin-top:18px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;min-width:560px}th{padding:12px 7px;color:#567188;font-size:11px;text-transform:uppercase;border-bottom:1px solid var(--line)}td{padding:11px 7px;border-bottom:1px solid #ecf1f5}tr:last-child td{border-bottom:0}.badge{display:inline-block;padding:5px 7px;border-radius:6px;font-size:10px;font-weight:700;background:#e9f5ee;color:#24775d}.badge.red{background:#fce9eb;color:#bd283a}.badge.yellow{background:#fff3cf;color:#895a09}details{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;font-size:13px;line-height:1.6}summary{font-weight:700;cursor:pointer}.faint{color:#527088;font-size:12px;line-height:1.5}footer{margin-top:18px;color:#648099;font-size:11px;text-align:center}a{color:#176d84}.scales{display:flex;align-items:center;gap:8px;color:#5e7787;font-size:11px;margin:5px 2px}.scale{height:9px;max-width:90px;flex:1;border-radius:4px;background:linear-gradient(90deg,#0c1e39,#1b477a,#146f9b,#3ebd9a,#f8e47d)}@media(max-width:900px){main{padding:16px 12px}header{padding:23px 18px}.grid{grid-template-columns:1fr}.samples{grid-template-columns:repeat(2,minmax(0,1fr))}.resultgr{grid-template-columns:1fr}.card{padding:15px}.controls .row{display:flex;gap:10px;align-items:center}.controls .row .btn{flex:1}.status strong{font-size:18px}.metric strong{font-size:15px}}@media(max-width:440px){.samples{grid-template-columns:1fr 1fr}.sample{font-size:11px;padding:8px;min-height:42px}.sample .tiny{font-size:9px}.metrics{gap:5px}.metric{padding:9px}.pipeline{grid-template-columns:repeat(3,1fr)}.step{font-size:10px}.probrow{grid-template-columns:58px 1fr 36px}.chartlabel{font-size:10px}}
+</style></head>
+<body>
+<header><div class="sub">FINAL YEAR PROJECT · RESEARCH PROTOTYPE</div><h1>EEG Alert Triage <span style="color:#9cdbe5">Demo</span></h1><p>Uncertainty-Aware Three-Level Seizure Alert System for ICU Patients</p></header>
+<main>
+<div class="warning">SIMULATED EEG ONLY · Educational proof of concept. No patient recordings, no clinical interpretation and no treatment advice. Classifier scores are not medical probabilities; never use these alerts for patient care.</div>
+<div class="grid">
+<section class="card controls"><h2>1 · Choose a synthetic recording</h2><p class="faint">Select an illustrative signal type. The classifier examines the generated waveform; it is not given this sample label.</p><div class="samples" id="samples"></div><label for="noise" class="small"><b>Additional random noise</b> <span id="noiseValue">5%</span></label><input id="noise" type="range" min="0" max="100" value="5" step="5"><p class="small" id="sampleDesc"></p><button class="btn" id="run">Analyze EEG segment</button><button class="btn secondary" id="new">New recording seed</button><p class="faint">4 illustrative channels · 128 samples/s · 8 seconds · offline browser inference.</p></section>
+<section class="card"><h2>2 · Alert &amp; model result <span class="pill" style="background:#eef4f9;color:#53728a;float:right">Synthetic only</span></h2>
+<div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><div><strong id="alertTitle">Analyzing...</strong><div class="desc" id="alertReason"></div></div></div>
+<div class="metrics"><div class="metric"><span class="small">Highest class</span><strong id="pred">—</strong></div><div class="metric"><span class="small">Relative score</span><strong id="conf">—</strong></div><div class="metric"><span class="small">Uncertainty</span><strong id="unc">—</strong></div></div>
+<div class="pipeline"><span class="step">1. Input</span><span class="step">2. Center + scale</span><span class="step">3. FFT features</span><span class="step">4. kNN scores</span><span class="step">5. Triage</span></div>
+<div class="resultgr"><div><div class="chart"><div class="chartlabel">EEG traces · centered normalized amplitude (illustrative units)</div><div id="wave"></div></div><div class="spectro"><div class="small" style="margin-bottom:5px"><b>Spectrogram · channel 1</b> / STFT power by time &amp; frequency</div><div class="chart" id="spec"></div><div class="scales">Low power <span class="scale"></span> High power</div></div></div>
+<div><h2 style="margin-top:0">Six class scores</h2><div class="probs" id="probs"></div><p class="faint">Class scores sum to 100% up to rounding. Synthetic kNN scores are relative similarities, not clinically calibrated probabilities.</p><div class="report"><h3>Generated decision summary</h3><div id="report" class="desc"></div><p class="small">Template-generated explanation, not an LLM.</p></div></div></div>
+</section>
+</div>
+<section class="card history"><h2>3 · Session alert history <span class="small" id="count" style="float:right"></span></h2><div class="tableWrap"><table><thead><tr><th>Case</th><th>Input sample</th><th>Model class</th><th>Score</th><th>Triage</th><th>Uncertainty</th><th>Review status</th></tr></thead><tbody id="history"></tbody></table></div><button id="clear" class="btn secondary" style="max-width:240px">Clear local session history</button><p class="faint">History lives only in this open page. No network requests or patient data. Identical sample/seed/noise is logged once; review acknowledgement only records that someone saw the alert, not that a diagnosis was made.</p></section>
+<details open><summary>How the demonstrator really works</summary><p>Six original synthetic signal families approximate differences in rhythm and distribution: Seizure, LPD, GPD, LRDA, GRDA and Other. These labels are inspired by HMS but the recordings are artificial. The demo computes FFT band powers, temporal crest and line length, spectral concentration, and left/right energy asymmetry from each generated segment. It standardizes these features and compares them to a synthetic training set using weighted nearest-neighbor distances. Scores sum to 1. The displayed normalized entropy measures score spread, not clinical uncertainty.</p><p><b>Research-only alert policy:</b> Reject missing, malformed or flat channels before inference. If high-frequency noise or distance from synthetic training signals indicates poor quality, use Yellow regardless of class. Red = top class Seizure, scores ≥ 0.68 and entropy ≤ 0.62. Green/No alarm = top class Other, score ≥ 0.72 and entropy ≤ 0.60. All other patterns—including LPD/GPD/LRDA/GRDA—or ambiguous results get Yellow. Other is not synonymous with normal or safe. These prototype thresholds are not validated for patients.</p><p><b>Model boundary:</b> This local, working kNN demonstration is an implementation baseline, not the proposed EfficientNet-B0 medical model. The latter requires a licensed HMS dataset, patient-level split, preprocessing and spectrogram training, clinical label review, calibration, comparison against baselines and independent validation. LLM reporting is a planned comparison; this version uses transparent rules so it cannot invent patient facts.</p><p id="tests" class="faint">Synthetic holdout self-check: running…</p></details>
+<footer>Offline demo · No actual EEG · Not a medical device · Suhaina Banu S · B.Tech IT final year</footer>
+</main>
+<script>
+'use strict';
+const FS=128,N=1024,K=7,TAU=2*Math.PI;
+const CLASSES=['Seizure','LPD','GPD','LRDA','GRDA','Other'];
+const SCENARIOS=[
+{id:'seizure',label:'Seizure-like',classId:0,desc:'Synthetic evolving rhythmic burst across channels.'},
+{id:'lpd',label:'LPD-like',classId:1,desc:'Synthetic lateralized periodic sharp pulses.'},
+{id:'gpd',label:'GPD-like',classId:2,desc:'Synthetic generalized periodic sharp pulses.'},
+{id:'lrda',label:'LRDA-like',classId:3,desc:'Synthetic lateralized rhythmic delta signal.'},
+{id:'grda',label:'GRDA-like',classId:4,desc:'Synthetic generalized rhythmic delta signal.'},
+{id:'other',label:'Other activity',classId:5,desc:'Synthetic lower-amplitude mixed-frequency signal. Other does not mean safe.'},
+{id:'uncertain',label:'Mixed pattern',classId:6,desc:'Blend of two synthetic signal families; intended to explore ambiguous scores.'},
+{id:'artifact',label:'Poor quality',classId:7,desc:'Synthetic low-frequency drift and strong broadband noise; quality gate should trigger review.'},
+{id:'dropout',label:'Channel dropout',classId:8,desc:'One channel is completely flat to simulate a missing signal; classifier must abstain.'}];
+const READABLE={Seizure:'Seizure-like',LPD:'Lateralized periodic discharges',GPD:'Generalized periodic discharges',LRDA:'Lateralized rhythmic delta activity',GRDA:'Generalized rhythmic delta activity',Other:'Other activity'};
+let selected=0,seed=301,history=[];
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296;}}
+function randn(r){return Math.sqrt(-2*Math.log(Math.max(1e-10,r())))*Math.cos(TAU*r());}
+function gen(cls,seed,noise=0.05) {
+ let r=rng(seed), phase=r()*TAU,freq=1.2+r()*0.8,freq2=1.4+r()*0.9,focal=r()>.5?1:0;
+ let signals=Array.from({length:4},()=>new Float64Array(N));
+ for(let j=0;j<4;j++){let offset=phase+0.15*j,side=j<2?0:1,strong=side===focal?1:0.16,alpha=8+r()*4,amp=.82+.36*r(),pulsed=cls===1||cls===2, timeShift=(j-1.5)*0.008;
+ for(let i=0;i<N;i++){let t=i/FS, bg=.11*Math.sin(TAU*alpha*t+offset)+.08*Math.sin(TAU*3.9*t+j)+.06*Math.sin(TAU*.6*t+phase),x=0;
+ if(cls===0){let env=.36+(.64*(.5+.5*Math.sin(TAU*.13*t+phase))); x=env*(Math.sin(TAU*(4.7+t*.23)*t+offset)+.37*Math.sin(TAU*(9.4+t*.46)*t+offset));}
+ else if(pulsed){let p=(t*freq+phase/TAU+timeShift)%1;if(p<0)p+=1;let distance=Math.min(p,1-p);let pulse=2.7*Math.exp(-Math.pow(distance/.055,2))-.53*Math.exp(-Math.pow((p-.19)/.1,2));x=pulse*(cls===1?strong:1);}
+ else if(cls===3||cls===4){x=.94*Math.sin(TAU*freq2*t+offset)*(cls===3?strong:1);}
+ else if(cls===5){x=.29*Math.sin(TAU*alpha*t+offset)+.19*Math.sin(TAU*(14.7+j*.7)*t+phase)+.21*Math.sin(TAU*(3.3+j*.13)*t+offset);}
+ signals[j][i]=amp*(x+bg)+(.045+noise*.44)*randn(r);
+ }
+ }
+ return signals;
+}
+function mix(a,b,w){return a.map((ch,c)=>Float64Array.from(ch,(x,i)=>w*x+(1-w)*b[c][i]));}
+function scenarioSignal(id,seed,noise){
+ if(id===6)return mix(gen(0,seed+17,noise),gen(5,seed+61,noise),.48);
+ if(id===7){let r=rng(seed+999);return gen(0,seed,noise).map(ch=>Float64Array.from(ch,(v,i)=>v*.35+1.1*randn(r)+1.5*Math.sin(TAU*.16*i/FS)));}
+ if(id===8){let x=gen(5,seed,noise);x[1].fill(0);return x;}
+ return gen(id,seed,noise);
+}
+function fft(input) {let len=input.length,re=Float64Array.from(input),im=new Float64Array(len);
+ for(let i=1,j=0;i<len;i++){let b=len>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let e=re[i];re[i]=re[j];re[j]=e;}}
+ for(let k=2;k<=len;k*=2){let theta=-TAU/k,wR=Math.cos(theta),wI=Math.sin(theta);for(let i=0;i<len;i+=k){let a=1,b=0;for(let j=0;j<k/2;j++){let u=i+j,v=u+k/2,tR=re[v]*a-im[v]*b,tI=re[v]*b+im[v]*a;re[v]=re[u]-tR;im[v]=im[u]-tI;re[u]+=tR;im[u]+=tI;let n=a*wR-b*wI;b=a*wI+b*wR;a=n;}}}
+ return Float64Array.from({length:len/2},(_,i)=>re[i]**2+im[i]**2);
+}
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length;}
+function normalize(ch){let m=mean(ch), rms=Math.sqrt(mean(Array.from(ch,x=>(x-m)**2)))||1;return Float64Array.from(ch,x=>(x-m)/rms);}
+function spectrum(ch){return fft(Float64Array.from(normalize(ch),(x,i)=>x*(.5-.5*Math.cos(TAU*i/(ch.length-1)))));}
+function rangePower(p,a,b){let step=FS/(p.length*2),sum=0;for(let i=Math.max(1,Math.ceil(a/step));i<Math.min(p.length,Math.ceil(b/step));i++)sum+=p[i];return sum;}
+function features(s) {
+ let rms=s.map(x=>{let m=mean(x);return Math.sqrt(mean(Array.from(x,v=>(v-m)**2)));});
+ let a=s.map(ch=>{let z=normalize(ch),p=spectrum(ch),tot=rangePower(p,.5,64)||1;let band=[[.5,4],[4,8],[8,13],[13,22],[22,35],[35,64]].map(([x,y])=>rangePower(p,x,y)/tot);
+ let maxPow=0,peak=0;for(let b=4;b<281;b++)if(p[b]>maxPow){maxPow=p[b];peak=b*FS/N;}
+ let line=0,crest=0,kurt=0;for(let i=0;i<N;i++){if(i>0)line+=Math.abs(z[i]-z[i-1]);crest=Math.max(crest,Math.abs(z[i]));kurt+=z[i]**4;}
+ return [...band,peak/20,maxPow/tot,line/(N-1),crest/5,kurt/(N*10)];});
+ let average=Array.from({length:a[0].length},(_,i)=>mean(a.map(row=>row[i]))),left=mean(rms.slice(0,2)),right=mean(rms.slice(2));
+ let asym=Math.abs(left-right)/(left+right+1e-8);let quality=mean(a.map(x=>x[5]));
+ return{v:[...average,asym,mean(rms)],quality};
+}
+let training=[],mu=[],sd=[];
+function train(){for(let c=0;c<6;c++)for(let i=0;i<36;i++){let n=.015+(i%6)*.025;training.push({c,v:features(gen(c,10000+c*500+i,n)).v});}
+ mu=Array.from({length:training[0].v.length},(_,i)=>mean(training.map(x=>x.v[i])));
+ sd=mu.map((m,i)=>Math.sqrt(mean(training.map(x=>(x.v[i]-m)**2)))||1);}
+function inputGate(sig){
+ if(!Array.isArray(sig)||sig.length!==4||sig.some(ch=>!ch||ch.length!==N))return 'Missing channel or incorrect segment length.';
+ for(let c=0;c<4;c++){if(Array.from(sig[c]).some(v=>!Number.isFinite(v)))return 'Missing or invalid sample in channel '+(c+1)+'.';let m=mean(sig[c]),rms=Math.sqrt(mean(Array.from(sig[c],v=>(v-m)**2)));if(rms<.015)return 'Flat or missing signal in channel '+(c+1)+'.';}
+ return '';
+}
+function classify(sig) {
+ let fail=inputGate(sig);if(fail)return{scores:CLASSES.map(()=>0),top:-1,entropy:null,conf:null,bad:true,quality:null,level:'yellow',reason:fail+' Classifier abstained; a human must review the recording.',nearest:null,abstain:true};
+ let f=features(sig),neigh=training.map(row=>({c:row.c,d:Math.sqrt(mean(row.v.map((x,i)=>((x-f.v[i])/Math.max(sd[i],.022))**2)))})).sort((x,y)=>x.d-y.d);
+ // Soft relative class score, combining the K closest members of each class.
+ let by=CLASSES.map((_,c)=>{let ds=neigh.filter(x=>x.c===c).slice(0,K);return mean(ds.map(x=>x.d**2));});
+ let lo=Math.min(...by),raw=by.map(d=>Math.exp(-(d-lo)/.24)),sum=raw.reduce((s,x)=>s+x,0),scores=raw.map(x=>x/sum);
+ let top=scores.indexOf(Math.max(...scores)),entropy=-scores.reduce((s,x)=>s+(x>0?x*Math.log(x):0),0)/Math.log(6),conf=scores[top];
+ let bad=f.quality>.38 || neigh[0].d>1.7;
+ let level='yellow',reason='';
+ if(bad){reason='Strong high-frequency energy or poor resemblance to the synthetic training examples. Review this segment.';}
+ else if(top===0&&conf>=.68&&entropy<=.62){level='red';reason='Seizure-like class has the highest score and the research demo threshold is met.';}
+ else if(top===5&&conf>=.72&&entropy<=.60){level='green';reason='Other activity leads confidently under this demo policy; logged for review if needed.';}
+ else{reason=top!==5&&top!==0?'A non-seizure abnormal-pattern class leads; require human review.':'The score or uncertainty threshold is not sufficient for an automatic triage decision.';}
+ return{scores,top,entropy,conf,bad,quality:f.quality,level,reason,nearest:neigh[0].d};
+}
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));}
+function el(id){return document.getElementById(id);}
+function pct(x){return x===null||x===undefined?'—':(x*100).toFixed(1)+'%';}
+const COLORS=['#7dd9dc','#71bed4','#9cd6e8','#a6dae0'];
+function drawWave(sig){let w=640,h=244,l=43,r=12,top=11,ybase=50,yStep=46;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four generated EEG waveforms" viewBox="0 0 '+w+' '+h+'">';
+ for(let i=0;i<=8;i++){let x=l+i*(w-l-r)/8;s+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="220" stroke="#33516a" stroke-width=".7"/><text x="'+x+'" y="236" text-anchor="middle" fill="#b5d0dc" font-size="10">'+i+'s</text>';}
+ sig.forEach((ch,c)=>{let z=normalize(ch),mid=ybase+c*yStep;let points=Array.from(z,(v,i)=>(l+i*(w-l-r)/(N-1)).toFixed(1)+','+(mid-Math.max(-3.8,Math.min(3.8,v))*6.4).toFixed(1)).join(' ');s+='<line x1="'+l+'" x2="'+(w-r)+'" y1="'+mid+'" y2="'+mid+'" stroke="#41627a" stroke-width=".7"/><text x="5" y="'+(mid+3)+'" fill="#b5d0dc" font-size="10">CH '+(c+1)+'</text><polyline points="'+points+'" fill="none" stroke="'+COLORS[c]+'" stroke-width="1.1"/>';});
+ el('wave').innerHTML=s+'</svg>';}
+function heat(x){let c=[[12,30,57],[29,72,121],[20,123,153],[64,189,151],[250,231,122]],v=Math.max(0,Math.min(.999,x))*4,i=Math.floor(v),t=v-i;return 'rgb('+c[i].map((n,j)=>Math.round(n+(c[i+1][j]-n)*t)).join(',')+')';}
+function drawSpec(sig){let z=normalize(sig[0]),win=128,hop=32,frames=[];
+ for(let i=0;i+win<=N;i+=hop)frames.push(fft(Float64Array.from({length:win},(_,j)=>z[i+j]*(.5-.5*Math.cos(TAU*j/(win-1))))).slice(1,33));
+ let mx=Math.max(...frames.flatMap(x=>Array.from(x))),w=640,h=172,l=42,r=12,st=5,end=146,cw=(w-l-r)/frames.length,ch=(end-st)/32;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synthetic channel one spectrogram" viewBox="0 0 '+w+' '+h+'">';
+ for(let j=0;j<frames.length;j++)for(let k=0;k<32;k++){let db=10*Math.log10((frames[j][k]+1e-9)/(mx+1e-9));svg+='<rect x="'+(l+j*cw).toFixed(2)+'" y="'+(end-(k+1)*ch).toFixed(2)+'" width="'+(cw+.3).toFixed(2)+'" height="'+(ch+.4).toFixed(2)+'" fill="'+heat((db+45)/45)+'"/>';}
+ for(const f of [1,8,16,24,32])svg+='<text x="7" y="'+(end-(f-.5)*ch+4).toFixed(1)+'" font-size="10" fill="#bad1dc">'+f+'Hz</text>';
+ for(let t=0;t<=8;t+=2)svg+='<text x="'+(l+(w-l-r)*t/8)+'" y="164" text-anchor="middle" font-size="10" fill="#bad1dc">'+t+'s</text>';
+ el('spec').innerHTML=svg+'</svg>';
+}
+function drawHistory(){el('count').textContent=history.length+' analyzed';el('history').innerHTML=history.length?history.map((h,i)=>'<tr><td>#'+h.id+'</td><td>'+esc(h.sample)+'</td><td>'+(h.top<0?'ABSTAIN':CLASSES[h.top])+'</td><td>'+pct(h.conf)+'</td><td><span class="badge '+h.level+'">'+({red:'RED · Attend',yellow:'YELLOW · Review',green:'NO ALARM · Log'})[h.level]+'</span></td><td>'+pct(h.entropy)+'</td><td>'+(h.level==='green'?'Logged':h.ack?'Acknowledged':'<button class="sample" data-ack="'+h.id+'">Acknowledge</button>')+'</td></tr>').join(''):'<tr><td colspan="7" style="color:#7891a4">No recordings analyzed.</td></tr>';el('history').querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>{let h=history.find(x=>x.id===Number(b.dataset.ack));if(h){h.ack=true;drawHistory();}});}
+function select(i){selected=i;el('samples').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));el('sampleDesc').textContent=SCENARIOS[i].desc+' Seed: '+seed;}
+function run(){let noise=Number(el('noise').value)/100,sig=scenarioSignal(SCENARIOS[selected].classId,seed,noise),r=classify(sig);
+ let title={red:'RED · Likely seizure-like pattern',yellow:'YELLOW · Human review required',green:'NO ALARM · Other activity logged'}[r.level];
+ el('status').className='status '+r.level;el('alertTitle').textContent=title;el('alertReason').textContent=r.reason;
+ el('pred').textContent=r.abstain?'ABSTAIN':CLASSES[r.top];el('conf').textContent=pct(r.conf);el('unc').textContent=pct(r.entropy);
+ el('probs').innerHTML=r.abstain?'<p class="desc">No scores produced because input quality failed.</p>':r.scores.map((q,i)=>'<div class="probrow '+(i===r.top?'top':'')+'"><span title="'+READABLE[CLASSES[i]]+'">'+CLASSES[i]+'</span><div class="probbar"><div style="width:'+q*100+'%"></div></div><span>'+Math.round(q*100)+'%</span></div>').join('');
+ let q=r.bad?'LOW / caution':'adequate for this demo';
+ el('report').textContent='Synthetic segment '+seed+'. '+(r.abstain?'Model abstained. ':'Highest score: '+READABLE[CLASSES[r.top]]+' ('+pct(r.conf)+'). Score entropy: '+pct(r.entropy)+'. ')+'Input quality: '+q+'. '+r.reason+' This output does not establish a seizure diagnosis.';
+ drawWave(sig);drawSpec(sig);let key=selected+':'+seed+':'+noise;if(!history.some(h=>h.key===key))history.unshift({...r,sample:SCENARIOS[selected].label,id:history.length+1,key,ack:false});else el('alertReason').textContent+=' Duplicate segment: existing history entry retained.';drawHistory();return r;}
+function selfcheck(){let correct=0,n=0,cm=Array.from({length:6},()=>Array(6).fill(0));for(let c=0;c<6;c++)for(let k=0;k<8;k++){let r=classify(gen(c,22000+c*100+k,.025+(k%5)*.02));n++;correct+=Number(r.top===c);cm[c][r.top]++;}
+ let red=classify(scenarioSignal(0,301,.05)),yellow=classify(scenarioSignal(1,301,.05)),green=classify(scenarioSignal(5,301,.05)),artifact=classify(scenarioSignal(7,301,.05)),dropout=classify(scenarioSignal(8,301,.05)),missing=classify([new Float64Array(3)]),mixed=classify(scenarioSignal(6,301,.05));let all=red.level==='red'&&yellow.level==='yellow'&&green.level==='green'&&artifact.level==='yellow'&&dropout.level==='yellow'&&dropout.abstain&&missing.abstain&&mixed.level==='yellow';
+ return {correct,n,cm,red,yellow,green,artifact,dropout,missing,mixed,all};}
+function init(){train();el('samples').innerHTML=SCENARIOS.map((s,i)=>'<button class="sample" aria-pressed="false" data-index="'+i+'">'+esc(s.label)+'<span class="tiny">'+(i<6?CLASSES[i]:i===6?'mix':i===7?'noise':'flat')+'</span></button>').join('');
+ el('samples').querySelectorAll('button').forEach(b=>b.onclick=()=>select(+b.dataset.index));
+ el('noise').oninput=()=>el('noiseValue').textContent=el('noise').value+'%';
+ el('run').onclick=run;el('new').onclick=()=>{seed++;select(selected);run();};el('clear').onclick=()=>{history=[];drawHistory();};
+ select(0);run();let t=selfcheck();el('tests').textContent='Synthetic-only self-check: '+t.correct+'/'+t.n+' held-out generated signals matched their artificial label; red / review / no alarm / mixed / artifact / flat and malformed signal checks '+(t.all?'PASS':'need review')+'. Different generated seeds, same synthetic generator; this is not evidence of clinical accuracy.';window.demoSelfcheck=t;}
+if(typeof document!=='undefined')init();
+if(typeof module!=='undefined')module.exports={train,gen,scenarioSignal,classify,selfcheck,features};
+</script></body></html>
